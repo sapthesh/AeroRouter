@@ -18,7 +18,7 @@ function resolveImageInput(input) {
     return { inlineData: { mimeType: dataUriMatch[1], data: dataUriMatch[2] } };
   }
   // Raw base64 string (assume PNG)
-  if (/^[A-Za-z0-9+/]/.test(input) && input.length > 100 && !input.startsWith("http")) {
+  if (/^[A-Za-z0-9+\/]/.test(input) && input.length > 100 && !input.startsWith("http")) {
     return { inlineData: { mimeType: "image/png", data: input } };
   }
   return null;
