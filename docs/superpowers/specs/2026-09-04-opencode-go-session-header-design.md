@@ -87,7 +87,6 @@ Hashing uses Node's built-in `crypto` module and requires no new dependency.
 ## Testing
 
 Add a focused unit suite that proves:
-
 - all three OpenCode Go transports receive the header;
 - the same conversation remains stable across requests and transports;
 - different conversations produce different values;
