@@ -23,18 +23,11 @@ export class GeminiCLIExecutor extends BaseExecutor {
   }
 
   transformRequest(model, body, stream, credentials) {
-    // Store model for use in buildHeaders (called by base.execute after transformRequest)
     this._currentModel = model;
-    // Cloud Code Assist wraps the Gemini payload: { project, model, request: <body> }
     if (body && body.request && body.model) return body;
-    return {
-      project: credentials?.projectId || body?.project,
-      model,
-      request: body
-    };
+    return { project: credentials?.projectId || body?.project, model, request: body };
   }
 
-  // Parse RetryInfo.retryDelay from Google API 429 body to surface upstream retry hint
   parseError(response, bodyText) {
     const base = super.parseError(response, bodyText);
     if (response.status !== 429 || !bodyText) return base;
@@ -55,7 +48,6 @@ export class GeminiCLIExecutor extends BaseExecutor {
 
   async refreshCredentials(credentials, log) {
     if (!credentials.refreshToken) return null;
-
     try {
       const response = await fetch(OAUTH_ENDPOINTS.google.token, {
         method: "POST",
@@ -67,18 +59,10 @@ export class GeminiCLIExecutor extends BaseExecutor {
           client_secret: this.config.clientSecret
         })
       });
-
       if (!response.ok) return null;
-
       const tokens = await response.json();
       log?.info?.("TOKEN", "Gemini CLI refreshed");
-
-      return {
-        accessToken: tokens.access_token,
-        refreshToken: tokens.refresh_token || credentials.refreshToken,
-        expiresIn: tokens.expires_in,
-        projectId: credentials.projectId
-      };
+      return { accessToken: tokens.access_token, refreshToken: tokens.refresh_token || credentials.refreshToken, expiresIn: tokens.expires_in, projectId: credentials.projectId };
     } catch (error) {
       log?.error?.("TOKEN", `Gemini CLI refresh error: ${error.message}`);
       return null;
