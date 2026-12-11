@@ -365,4 +365,3 @@
 - **CLI Tools**: replace `sk_9router` placeholder with first active dashboard API key
 - **Dashboard**: exclude hidden providers from usage stats provider list
 - **Capabilities**: add deepseek-v4-1-flash vision alias; add zed to live catalog providers
-
