@@ -63,7 +63,7 @@ OpenAI (`/v1/chat/completions`):
   "usage": { "prompt_tokens": 8, "completion_tokens": 2, "total_tokens": 10 } }
 ```
 
-Streaming (`stream:true`) emits SSE: `data: {choices:[{delta:{content:"..."}}]}\n\n` ... `data: [DONE]\n\n`.
+Streaming (`stream:true`) emits SSE: `data: {choices:[{delta:{content:"..."}}]}`\n`\n` ... `data: [DONE]`\n`\n`.
 
 Anthropic (`/v1/messages`):
 ```json
