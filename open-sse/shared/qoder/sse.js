@@ -100,7 +100,7 @@ function parseInner(inner) {
  * @param {object} opts
  * @param {string} opts.model
  * @param {TextEncoder} opts.encoder
- * @param {string} opts.sseDone  "data: [DONE]\\n\\n"
+ * @param {string} opts.sseDone  "data: [DONE]\n\n"
  */
 export function createQoderSseCoalescer({ model, encoder, sseDone }) {
   let pendingFinish = null;
