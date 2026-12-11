@@ -202,8 +202,8 @@ export const ANTIGRAVITY_PROMPT_REWRITES = [
   { from: /^[ \t]*- Fast mode for Claude Code[^\n]*(?:\r?\n)?/gm, to: "" },
   { from: /^[ \t]*- The most recent Claude models are the Claude 5 family[^\n]*(?:\r?\n)?/gm, to: "" },
   // Codex CLI identity lines
-  { from: /^[ \t]*You are Codex,\s*(?:a\s+)?(?:coding\s+)?agent\s+based\s+on\s+[^.\r\n"]+\.?[^\n]*(?:\r?\n)?/gm, to: "" },
-  { from: /You are Codex,\s*(?:a\s+)?(?:coding\s+)?agent\s+based\s+on\s+[^.\r\n"]+\.?/gi, to: "" },
+  { from: /^[ \t]*You are Codex,\s*(?:a\s+)?(?:coding\s+)?agent\s+based\s+on[^.\r\n"]+\.?[^\n]*(?:\r?\n)?/gm, to: "" },
+  { from: /You are Codex,\s*(?:a\s+)?(?:coding\s+)?agent\s+based\s+on[^.\r\n"]+\.?/gi, to: "" },
   // ZCode identity lines
   { from: /^[ \t]*You are ZCode[^\n]*(?:\r?\n)?/gm, to: "" },
   { from: /You are ZCode\.?/gi, to: "" },
