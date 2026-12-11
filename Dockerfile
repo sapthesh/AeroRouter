@@ -29,7 +29,7 @@ RUN --mount=type=cache,target=/root/.npm \
       --fetch-retry-maxtimeout=120000 \
       --fetch-timeout=300000
 
-COPY . ./
+COPY ./
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
