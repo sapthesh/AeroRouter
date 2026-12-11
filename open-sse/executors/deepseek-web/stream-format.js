@@ -1,5 +1,3 @@
-// Pure DeepSeek stream content/citation formatting.
-
 export function isThinkingModel(model) {
   const m = model.toLowerCase();
   return m.includes("think") || m.includes("r1") || m.includes("reason");
@@ -24,9 +22,7 @@ export function formatStreamContent(raw, model) {
 }
 
 export function appendSearchCitations(searchResults, model) {
-  if (searchResults.length === 0 || model.toLowerCase().includes("search-silent")) {
-    return "";
-  }
+  if (searchResults.length === 0 || model.toLowerCase().includes("search-silent")) return "";
   return searchResults
     .filter((r) => r.cite_index)
     .sort((a, b) => (a.cite_index || 0) - (b.cite_index || 0))
