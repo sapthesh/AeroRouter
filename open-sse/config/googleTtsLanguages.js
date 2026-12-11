@@ -50,7 +50,7 @@ export const GOOGLE_TTS_LANGUAGES = [
   { id: "sv",    name: "Swedish",               type: "tts" },
   { id: "sw",    name: "Swahili",               type: "tts" },
   { id: "ta",    name: "Tamil",                 type: "tts" },
-  { id: "te",    name: "Telugu",               type: "tts" },
+  { id: "te",    name: "Telugu",                type: "tts" },
   { id: "th",    name: "Thai",                  type: "tts" },
   { id: "tl",    name: "Filipino",              type: "tts" },
   { id: "tr",    name: "Turkish",               type: "tts" },
