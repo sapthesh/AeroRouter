@@ -36,14 +36,14 @@ const parseToml = (content) => {
         }
 
         // Key = "value" or key = value
-        const keyValueMatch = trimmed.match(/^(\w+)\s*=\s*"([^"]*)"$/);
+        const keyValueMatch = trimmed(/^(\w+)\s*=\s*"([^"]*)"$/);
         if (keyValueMatch) {
             currentSection[keyValueMatch[1]] = keyValueMatch[2];
             continue;
         }
 
         // Key = value (unquoted)
-        const unquotedMatch = trimmed.match(/^(\w+)\s*=\s*(.+)$/);
+        const unquotedMatch = trimmed(/^(\w+)\s*=\s*(.+)$/);
         if (unquotedMatch) {
             currentSection[unquotedMatch[1]] = unquotedMatch[2].trim();
         }
