@@ -27,7 +27,7 @@ describe("Claude → Claude streaming passthrough (OAuth tool cloak)", () => {
   });
 
   it("leaves uncloaked chunks untouched (identity passthrough)", () => {
-    const chunk = toolUseStart("Bash"); // decoy name, not in the map
+    const chunk = toolUseStart("Bash");
     const [out] = translateResponse(FORMATS.CLAUDE, FORMATS.CLAUDE, chunk, state);
     expect(out).toBe(chunk);
 
