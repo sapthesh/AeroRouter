@@ -305,20 +305,20 @@ export function createResponsesApiTransformStream(logger = null) {
           emitReasoningDelta(controller, delta.reasoning_content);
         }
 
-        // Handle text content (may contain <think> tags)
+        // Handle text content (may contain <tool_call> tags)
         if (delta.content) {
           let content = delta.content;
 
-          if (content.includes("<think>")) {
+          if (content.includes("<tool_call>")) {
             state.inThinking = true;
-            content = content.replace("<think>", "");
+            content = content.replace("<tool_call>", "");
             startReasoning(controller, idx);
           }
 
-          if (content.includes("</think>")) {
-            const parts = content.split("</think>");
+          if (content.includes("<tool_call>")) {
+            const parts = content.split("<tool_call>");
             const thinkPart = parts[0];
-            const textPart = parts.slice(1).join("</think>");
+            const textPart = parts.slice(1).join("<tool_call>");
             
             if (thinkPart) emitReasoningDelta(controller, thinkPart);
             closeReasoning(controller);
@@ -334,7 +334,7 @@ export function createResponsesApiTransformStream(logger = null) {
           // Regular text content
           if (content) {
             // The answer starts, so thinking is over. Upstreams that send reasoning via
-            // reasoning_content never emit "</think>", so close it here rather than at finish.
+            // reasoning_content never emit "<tool_call>", so close it here rather than at finish.
             closeReasoning(controller);
             if (!state.msgItemAdded[idx]) {
               state.msgItemAdded[idx] = true;
@@ -440,4 +440,3 @@ export function createResponsesApiTransformStream(logger = null) {
     }
   });
 }
-
